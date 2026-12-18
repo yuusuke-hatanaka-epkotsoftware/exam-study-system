@@ -1,0 +1,261 @@
+* {
+    box-sizing: border-box;
+}
+
+body.quiz-body {
+    min-height: 100vh;
+    margin: 0;
+    color: #222;
+    background: #fafafa;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+}
+
+.quiz-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.quiz-card {
+    width: min(720px, 100%);
+    padding: 40px;
+    background: #fff;
+    border: 1px solid #c9c9c9;
+    border-radius: 9px;
+}
+
+.quiz-home-card {
+    text-align: center;
+}
+
+.quiz-title {
+    margin: 0;
+    font-size: 36px;
+}
+
+.quiz-subtitle {
+    margin: 18px 0 30px;
+    color: #666;
+}
+
+.quiz-primary {
+    min-width: 112px;
+    padding: 12px 22px;
+    color: #fff;
+    background: #171717;
+    border: 0;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.quiz-primary:hover {
+    background: #333;
+}
+
+.quiz-status {
+    margin: 0 0 18px;
+    color: #a61b1b;
+}
+
+@media (max-width: 640px) {
+    .quiz-card {
+        padding: 28px 20px;
+    }
+
+    .quiz-title {
+        font-size: 28px;
+    }
+}
+
+.quiz-progress {
+    margin: 0 0 16px;
+    color: #666;
+}
+
+.quiz-question-title {
+    margin: 0 0 20px;
+    font-size: 24px;
+}
+
+.quiz-instruction {
+    margin: 0 0 12px;
+    color: #666;
+}
+
+.quiz-choices {
+    display: grid;
+    gap: 8px;
+}
+
+.quiz-choice {
+    min-height: 48px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #c9c9c9;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.quiz-choice:has(input:checked) {
+    border-color: #555;
+    background: #f5f5f5;
+}
+
+.quiz-choice input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #171717;
+}
+
+.quiz-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.quiz-primary:disabled {
+    color: #666;
+    background: #e5e5e5;
+    cursor: not-allowed;
+}
+
+.quiz-primary:disabled:hover {
+    background: #e5e5e5;
+}
+
+.quiz-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 18px;
+}
+
+@media (max-width: 640px) {
+    .quiz-question-title {
+        font-size: 20px;
+    }
+}
+
+.quiz-result-page {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.quiz-result-card {
+    width: min(720px, 100%);
+}
+
+.result-summary {
+    padding-bottom: 24px;
+    text-align: center;
+    border-bottom: 1px solid #c9c9c9;
+}
+
+.result-summary h1 {
+    margin: 8px 0;
+    font-size: 36px;
+}
+
+.result-summary p {
+    color: #666;
+}
+
+.result-heading {
+    margin: 0;
+    color: #222 !important;
+    font-weight: 700;
+}
+
+.result-list-heading {
+    margin: 24px 0 14px;
+    font-size: 20px;
+}
+
+.result-list {
+    display: grid;
+    gap: 10px;
+}
+
+.result-item {
+    padding: 16px;
+    border: 1px solid #c9c9c9;
+    border-radius: 7px;
+}
+
+.result-item.is-correct {
+    border-left: 5px solid #198754;
+}
+
+.result-item.is-incorrect {
+    border-left: 5px solid #dc3545;
+}
+
+.result-item-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.result-item-heading h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.result-badge {
+    flex: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #eee;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.result-answer {
+    margin: 8px 0;
+}
+
+.result-answer span {
+    display: inline-block;
+    min-width: 100px;
+    color: #666;
+}
+
+.result-explanation {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e2e2;
+}
+
+.result-explanation p {
+    margin: 6px 0 0;
+    white-space: pre-wrap;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.result-actions .quiz-primary {
+    display: inline-block;
+}
+
+@media (max-width: 640px) {
+    .result-summary h1 {
+        font-size: 30px;
+    }
+
+    .result-item-heading {
+        flex-direction: column;
+    }
+}
