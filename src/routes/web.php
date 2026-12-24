@@ -1,19 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\QuizController;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\Admin\GenreController as AdminGenreController;
 
 Route::get('/', [QuizController::class, 'index'])
     ->name('quiz.home');
 
 Route::post('/quiz/start', [QuizController::class, 'start'])
     ->name('quiz.start');
+
+Route::post('/quiz/retry-wrong', [QuizController::class, 'retryWrong'])
+    ->name('quiz.retry-wrong');
 
 Route::get('/quiz/result', [QuizController::class, 'result'])
     ->name('quiz.result');
@@ -30,5 +29,22 @@ Route::prefix('admin')
     ->name('admin.')
     ->middleware('auth')
     ->group(function () {
+        Route::get(
+            'questions/import',
+            [AdminQuestionController::class, 'importForm']
+        )->name('questions.import');
+        Route::get(
+            'questions/import/template',
+            [AdminQuestionController::class, 'downloadImportTemplate']
+        )->name('questions.import.template');
+        Route::post(
+            'questions/import/preview',
+            [AdminQuestionController::class, 'previewImport']
+        )->name('questions.import.preview');
+        Route::post(
+            'questions/import/store',
+            [AdminQuestionController::class, 'storeImport']
+        )->name('questions.import.store');
         Route::resource('questions', AdminQuestionController::class);
+        Route::resource('genres', AdminGenreController::class)->except(['show']);
     });

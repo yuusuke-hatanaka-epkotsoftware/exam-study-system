@@ -10,9 +10,15 @@
         <p class="page-description">登録した問題を確認できます。</p>
     </div>
 
-    <a class="button button-primary" href="{{ route('admin.questions.create') }}">
-        ＋ 新規作成
-    </a>
+    <div class="page-actions">
+        <a class="button" href="{{ route('admin.genres.index') }}">ジャンル管理</a>
+        <a class="button" href="{{ route('admin.questions.import') }}">
+            CSV一括登録
+        </a>
+        <a class="button button-primary" href="{{ route('admin.questions.create') }}">
+            ＋ 新規作成
+        </a>
+    </div>
 </div>
 <form class="search-panel" method="GET" action="{{ route('admin.questions.index') }}">
     <div class="search-fields">
@@ -41,6 +47,40 @@
                 @endforeach
             </select>
         </div>
+
+        <fieldset class="image-filter-field">
+            <legend class="form-label">画像</legend>
+
+            <div class="image-filter-options">
+                <label class="image-filter-option">
+                    <input
+                        type="radio"
+                        name="image_filter"
+                        value=""
+                        @checked(!request()->filled('image_filter'))
+                    >
+                    すべて
+                </label>
+
+                <label class="image-filter-option">
+                    <input
+                        type="radio"
+                        name="image_filter"
+                        value="with"
+                        @checked(request('image_filter')==='with' )>
+                    画像あり
+                </label>
+
+                <label class="image-filter-option">
+                    <input
+                        type="radio"
+                        name="image_filter"
+                        value="without"
+                        @checked(request('image_filter')==='without' )>
+                    画像なし
+                </label>
+            </div>
+        </fieldset>
     </div>
 
     <div class="search-actions">
@@ -54,10 +94,14 @@
 @endif
 
 <p class="question-count">
-    @if (request()->filled('keyword') || request()->filled('genre_id'))
-        検索結果
+    @if (
+    request()->filled('keyword')
+    || request()->filled('genre_id')
+    || request()->filled('image_filter')
+    )
+    検索結果
     @else
-        登録問題
+    登録問題
     @endif
     {{ $questions->total() }}件
 </p>
@@ -117,7 +161,7 @@ $question->correct_choice_no
     </div>
 </article>
 @empty
-<p class="empty-message">問題はまだ登録されていません。</p>
+<p class="empty-message">問題がありません。</p>
 @endforelse
 
 <div class="pagination">
