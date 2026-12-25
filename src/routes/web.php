@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\Admin\GenreController as AdminGenreController;
+use App\Http\Controllers\Admin\QuestionImportController;
 
 Route::get('/', [QuizController::class, 'index'])
     ->name('quiz.home');
@@ -31,19 +32,19 @@ Route::prefix('admin')
     ->group(function () {
         Route::get(
             'questions/import',
-            [AdminQuestionController::class, 'importForm']
+            [QuestionImportController::class, 'importForm']
         )->name('questions.import');
         Route::get(
             'questions/import/template',
-            [AdminQuestionController::class, 'downloadImportTemplate']
+            [QuestionImportController::class, 'downloadImportTemplate']
         )->name('questions.import.template');
         Route::post(
             'questions/import/preview',
-            [AdminQuestionController::class, 'previewImport']
+            [QuestionImportController::class, 'previewImport']
         )->name('questions.import.preview');
         Route::post(
             'questions/import/store',
-            [AdminQuestionController::class, 'storeImport']
+            [QuestionImportController::class, 'storeImport']
         )->name('questions.import.store');
         Route::resource('questions', AdminQuestionController::class);
         Route::resource('genres', AdminGenreController::class)->except(['show']);
